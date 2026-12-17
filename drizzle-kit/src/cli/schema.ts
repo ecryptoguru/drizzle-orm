@@ -381,7 +381,7 @@ export const generate = command({
 		const env = await runGenerate(cfg);
 		if (outputFormat() === 'json') process.stdout.write(JSON.stringify(env) + '\n');
 		else if (env.status === 'missing_hints') process.stdout.write(formatMissingHintsText(env));
-		process.exit(statusToExitCode(env.status));
+		process.exitCode = statusToExitCode(env.status);
 	},
 });
 
@@ -574,7 +574,7 @@ export const push = command({
 		const env = await runPush(cfg);
 		if (outputFormat() === 'json') process.stdout.write(JSON.stringify(env) + '\n');
 		else if (env.status === 'missing_hints') process.stdout.write(formatMissingHintsText(env));
-		process.exit(statusToExitCode(env.status));
+		process.exitCode = statusToExitCode(env.status);
 	},
 });
 
@@ -643,7 +643,7 @@ export const check = command({
 		if (outputFormat() === 'json') process.stdout.write(JSON.stringify(env) + '\n');
 		else if (env.warnings) console.log(env.warnings.map((it) => withStyle.fullWarning(it.message)).join('\n'));
 		else console.log("Everything's fine 🐶🔥");
-		process.exit(statusToExitCode(env.status));
+		process.exitCode = statusToExitCode(env.status);
 	},
 });
 
@@ -700,7 +700,7 @@ export const up = command({
 	handler: async (cfg) => {
 		const env = await runUp(cfg);
 		if (outputFormat() === 'json') process.stdout.write(JSON.stringify(env) + '\n');
-		process.exit(statusToExitCode(env.status));
+		process.exitCode = statusToExitCode(env.status);
 	},
 });
 
@@ -1038,7 +1038,7 @@ export const pull = command({
 	handler: async (cfg) => {
 		const env = await runPull(cfg);
 		if (outputFormat() === 'json') process.stdout.write(JSON.stringify(env) + '\n');
-		process.exit(statusToExitCode(env.status));
+		process.exitCode = statusToExitCode(env.status);
 	},
 });
 
@@ -1282,7 +1282,7 @@ export const exportRaw = command({
 			if (env.warnings.length > 0) console.log(env.warnings.join('\n\n'));
 			console.log(env.statements.join('\n'));
 		}
-		process.exit(statusToExitCode(env.status));
+		process.exitCode = statusToExitCode(env.status);
 	},
 });
 

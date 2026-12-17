@@ -120,7 +120,10 @@ const main = async () => {
 
 			hook: (event, command) => {
 				const name = getCommandNameWithParents(command);
-				if (event === 'after' && name !== 'studio' && name !== 'mcp') process.exit(0);
+				if (event === 'after' && name !== 'studio' && name !== 'mcp') {
+					// Exit after buffered stdout/stderr writes drain; process.exit() would truncate a piped stream.
+					process.stdout.write('', () => process.stderr.write('', () => process.exit()));
+				}
 			},
 			theme: (event) => {
 				if (event.type === 'error') {

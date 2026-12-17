@@ -99,7 +99,9 @@ test('check prints the warning in place of the success line in text mode, and th
 	const schema = writeSchema(out, "id: integer('id'), email: varchar('email')");
 	const log = vi.spyOn(console, 'log').mockImplementation(() => {});
 	const exit = vi.spyOn(process, 'exit').mockImplementation((() => {}) as never);
+	const originalExitCode = process.exitCode;
 	onTestFinished(() => {
+		process.exitCode = originalExitCode;
 		vi.restoreAllMocks();
 	});
 
@@ -110,7 +112,8 @@ test('check prints the warning in place of the success line in text mode, and th
 
 	expect(log).toHaveBeenCalledTimes(1);
 	expect(log.mock.calls[0][0]).toContain('The schema differs from the migrations.');
-	expect(exit).toHaveBeenCalledWith(0);
+	expect(exit).not.toHaveBeenCalled();
+	expect(process.exitCode).toBe(0);
 });
 
 test('check reports a conflict as an error and adds no warning', async () => {
